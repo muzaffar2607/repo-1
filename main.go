@@ -30,6 +30,10 @@ type LoadCapabilityMessage struct {
 	MEMORY string `json:"memorys"`
 }
 
+type Ping struct {
+	MESSAGE string `json:"pong"`
+}
+
 func getEnvVariable(key string) string {
 	value := os.Getenv(key)
 	return value
@@ -44,7 +48,7 @@ func message(c *gin.Context) {
 
 func getHealth(c *gin.Context) {
 	message := Message{
-		health: "true",
+		Msg: "true",
 	}
 	c.JSON(200, message)
 }
@@ -94,6 +98,15 @@ func getLoad(c *gin.Context) {
 	c.JSON(200, message)
 }
 
+func ping(c *gin.Context) {
+
+	message := Ping{
+                MESSAGE: "pong",
+        }
+
+        c.JSON(200, message)
+}
+
 func main() {
 	r := gin.Default()
 
@@ -102,6 +115,7 @@ func main() {
 	r.GET("/domain", getDomain)
 	r.GET("/load-capability", getLoad)
 	r.GET("/health", getHealth)
+	r.GET("/ping", ping)
 
 	port := ":80"
 	fmt.Printf("Server is listening on port %s...\n", port)
